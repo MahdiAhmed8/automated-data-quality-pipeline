@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+.streamlit/secrets.toml
+data/processed/*.parquet
+data/warehouse/*.duckdb
+reports/*.json
+!data/processed/.gitkeep
+!data/warehouse/.gitkeep
+!reports/.gitkeep

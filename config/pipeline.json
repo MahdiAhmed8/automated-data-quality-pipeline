@@ -1,0 +1,47 @@
+{
+  "pipeline_name": "customer_quality_pipeline",
+  "sources": [
+    {
+      "name": "sample_customers",
+      "type": "csv",
+      "path": "data/raw/customers.csv"
+    }
+  ],
+  "schema": {
+    "customer_id": {"dtype": "string", "nullable": false, "required": true},
+    "full_name": {"dtype": "string", "nullable": false, "required": true},
+    "email": {"dtype": "string", "nullable": true, "required": true, "format": "email"},
+    "country": {"dtype": "string", "nullable": false, "required": true},
+    "signup_date": {"dtype": "datetime", "nullable": false, "required": true},
+    "lifetime_value": {"dtype": "float", "nullable": true, "required": true, "min": 0}
+  },
+  "primary_key": ["customer_id"],
+  "standardization": {
+    "trim_strings": true,
+    "lowercase": ["email"],
+    "titlecase": ["full_name"],
+    "uppercase": ["country"],
+    "value_mappings": {
+      "country": {
+        "UNITED STATES": "US",
+        "USA": "US",
+        "UNITED KINGDOM": "GB",
+        "UK": "GB",
+        "NIGERIA": "NG"
+      }
+    }
+  },
+  "quality_thresholds": {
+    "minimum_score": 80,
+    "maximum_invalid_rate": 0.20,
+    "maximum_missing_rate": 0.20,
+    "maximum_duplicate_rate": 0.20
+  },
+  "outputs": {
+    "duckdb": "data/warehouse/quality.duckdb",
+    "clean_parquet": "data/processed/clean_records.parquet",
+    "invalid_parquet": "data/processed/invalid_records.parquet",
+    "report": "reports/latest_quality_report.json"
+  }
+}
+
